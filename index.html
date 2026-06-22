@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Digital Course — Certificate Form</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0A1628;--cyan:#00D4FF;--cyan2:#00FFD4;
+  --orange:#FF6B35;--radius:14px;
+}
+body{
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  padding:32px 16px 80px;
+  color:#1a2a3a;
+  position:relative;
+  overflow-x:hidden;
+  background:#f0ede8;
+}
+
+/* ── Floating background icons ── */
+.bg-float{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bg-float span{
+  position:absolute;font-size:32px;opacity:0;
+  animation:floatIcon linear infinite;user-select:none;
+}
+@keyframes floatIcon{
+  0%{transform:translateY(100vh) rotate(0deg) scale(0.8);opacity:0}
+  8%{opacity:0.09}
+  92%{opacity:0.09}
+  100%{transform:translateY(-10vh) rotate(360deg) scale(1.1);opacity:0}
+}
+.bg-overlay{position:fixed;inset:0;z-index:1;background:rgba(240,237,232,0.88);}
+.page-wrapper{max-width:640px;margin:0 auto;position:relative;z-index:3;}
+
+/* Header */
+.page-header{text-align:center;margin-bottom:32px;padding-top:8px;}
+.logo-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#0077aa,#00b4d8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;
+  letter-spacing:1px;margin-bottom:6px;
+}
+.logo-icon{font-size:28px;-webkit-text-fill-color:initial;}
+.tagline{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px;}
+.page-title{font-size:19px;font-weight:700;color:#1a2a3a;margin-bottom:4px;}
+.subtitle{font-size:13px;color:#6a7a8a;}
+.cyan-line{height:2px;background:linear-gradient(90deg,transparent,#0077aa,var(--orange),transparent);border-radius:2px;margin:12px auto 0;width:200px;}
+
+/* Card */
+.card{background:#fff;border:1px solid #d8d0c8;border-radius:var(--radius);margin-bottom:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.07);}
+.card-header{background:linear-gradient(135deg,#0d1f38,#163050);padding:12px 20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#00D4FF;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1a3050;}
+.card-body{padding:20px 20px;background:#fff;}
+
+/* Photo */
+.photo-section{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 20px;background:#fff;}
+.photo-box{width:110px;height:138px;border:2px dashed #0099bb;border-radius:10px;background:#f5fbff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.photo-box:hover{border-color:var(--orange);background:#fff5f0;transform:scale(1.02);}
+.photo-box img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;}
+.upload-hint{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#6a7a8a;text-align:center;padding:8px;}
+.upload-hint .cam{font-size:28px;}
+.upload-hint strong{color:#0077aa;font-size:11px;}
+.photo-label{font-size:11px;color:#0077aa;font-weight:600;text-align:center;}
+.contact-note{background:#fff5f0;border:1px solid #f0c0a0;border-radius:10px;padding:10px 16px;font-size:12px;color:#8a4020;text-align:center;line-height:1.6;max-width:340px;width:100%;}
+.contact-note strong{display:block;color:var(--orange);margin-bottom:2px;font-size:11px;}
+.contact-note .phone{font-size:14px;font-weight:800;color:#1a2a3a;letter-spacing:1px;}
+
+/* Form */
+.form-group{margin-bottom:14px;}
+.flabel{display:block;font-size:11px;font-weight:700;color:#185FA5;margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;}
+.flabel .req{color:var(--orange);margin-left:2px;}
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"]{
+  width:100%;padding:10px 13px;border:1.5px solid #c8d5e0;border-radius:8px;
+  font-family:'Inter',sans-serif;font-size:14px;color:#1a2a3a;
+  background:#f8fafc;transition:all 0.2s;outline:none;
+}
+input:focus{border-color:#0099bb;box-shadow:0 0 0 3px rgba(0,153,187,0.1);background:#fff;}
+input::placeholder{color:#a0aab4;}
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* Gender */
+.gender-group{display:flex;gap:10px;flex-wrap:wrap;}
+.gender-opt{position:relative;}
+.gender-opt input[type="radio"]{position:absolute;opacity:0;width:0;height:0;}
+.gender-opt label{display:flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid #c8d5e0;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:#3a4a5c;background:#f8fafc;transition:all 0.2s;text-transform:none;letter-spacing:0;margin-bottom:0;}
+.gender-opt label:hover{border-color:#0099bb;background:#f0faff;}
+.gender-opt input[type="radio"]:checked + label{border-color:#0099bb;background:#e8f7ff;color:#185FA5;}
+.gender-dot{width:13px;height:13px;border:2px solid #c8d5e0;border-radius:50%;flex-shrink:0;transition:all 0.2s;}
+.gender-opt input[type="radio"]:checked + label .gender-dot{background:#0099bb;border-color:#0099bb;}
+
+/* Courses */
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.course-option{position:relative;}
+.course-option input[type="checkbox"]{position:absolute;opacity:0;width:0;height:0;}
+.course-option label{display:flex;align-items:center;gap:9px;padding:12px 13px;border:1.5px solid #c8d5e0;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;color:#3a4a5c;background:#f8fafc;transition:all 0.2s;user-select:none;text-transform:none;letter-spacing:0;}
+.course-option label:hover{border-color:var(--orange);background:#fff5f0;}
+.course-option input[type="checkbox"]:checked + label{border-color:#0099bb;background:#e8f7ff;color:#185FA5;font-weight:700;}
+.check-box{width:17px;height:17px;border:2px solid #c8d5e0;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:10px;color:transparent;}
+.course-option input[type="checkbox"]:checked + label .check-box{background:#0099bb;border-color:#0099bb;color:#fff;}
+.course-icon{font-size:19px;}
+
+/* Duration */
+.duration-section{margin-top:18px;}
+.dur-title{font-size:11px;font-weight:700;color:#185FA5;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px;}
+.dur-grid{display:flex;gap:8px;flex-wrap:wrap;}
+.dur-opt{position:relative;}
+.dur-opt input[type="radio"]{position:absolute;opacity:0;width:0;height:0;}
+.dur-opt label{display:flex;align-items:center;justify-content:center;padding:9px 20px;border:1.5px solid #c8d5e0;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:#3a4a5c;background:#f8fafc;transition:all 0.2s;text-transform:none;letter-spacing:0;margin-bottom:0;white-space:nowrap;}
+.dur-opt label:hover{border-color:#0099bb;background:#f0faff;}
+.dur-opt input[type="radio"]:checked + label{border-color:#0099bb;background:#e8f7ff;color:#185FA5;font-weight:700;}
+
+/* Joining date note */
+.joining-note{
+  margin-top:18px;padding:13px 16px;
+  background:#f0faff;border:1px solid #b8dff0;border-radius:10px;
+  font-size:13px;color:#1a4060;line-height:1.6;
+}
+.joining-note strong{color:#0077aa;font-weight:700;}
+
+/* Submit */
+.submit-area{background:#fff;border:1px solid #d8d0c8;border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(0,0,0,0.07);}
+.email-row{display:flex;gap:10px;align-items:flex-end;}
+.email-input-wrap{flex:1;}
+.email-lbl{font-size:11px;font-weight:700;color:#185FA5;margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;}
+.email-input-wrap input{width:100%;padding:11px 13px;border:1.5px solid #c8d5e0;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;color:#1a2a3a;background:#f8fafc;outline:none;transition:all 0.2s;}
+.email-input-wrap input:focus{border-color:#0099bb;box-shadow:0 0 0 3px rgba(0,153,187,0.1);background:#fff;}
+.email-input-wrap input::placeholder{color:#a0aab4;}
+.btn-submit{padding:0 22px;height:45px;background:linear-gradient(135deg,#0099bb,#00c9a0);color:#fff;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all 0.3s;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,153,187,0.3);}
+.btn-submit:active{transform:translateY(0);}
+.btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.spinner{width:15px;height:15px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Footer contact */
+.footer-contact{text-align:center;margin-top:20px;padding:14px;font-size:13px;color:#6a7a8a;position:relative;z-index:3;}
+.footer-contact strong{color:#0077aa;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;border:1px solid #d8d0c8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);padding:13px 20px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#1a2a3a;transition:transform 0.3s ease;z-index:200;max-width:360px;width:90%;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.error{border-left:4px solid #e05050;}
+
+/* ══════════════════════════════════
+   SUCCESS PAGE  (full screen)
+══════════════════════════════════ */
+.success-page{
+  position:fixed;inset:0;z-index:500;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.5s;
+  overflow:hidden;
+}
+.success-page.show{opacity:1;pointer-events:all;}
+
+/* background layers */
+.sp-bg-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&q=80');background-size:cover;background-position:center;}
+.sp-bg-dark{position:absolute;inset:0;background:rgba(5,12,28,0.82);}
+.sp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.05) 1px,transparent 1px);background-size:48px 48px;}
+
+/* confetti canvas */
+#confettiCanvas{position:absolute;inset:0;pointer-events:none;z-index:1;}
+
+/* card */
+.sp-card{
+  position:relative;z-index:2;
+  background:rgba(10,22,40,0.92);
+  border:1px solid rgba(0,212,255,0.3);
+  border-radius:24px;
+  padding:44px 36px 36px;
+  max-width:400px;width:90%;
+  text-align:center;
+  box-shadow:0 0 60px rgba(0,212,255,0.15);
+}
+.sp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00D4FF,#00FFD4,#FF6B35,#00D4FF);border-radius:24px 24px 0 0;}
+
+/* checkmark ring animation */
+.sp-ring{
+  width:90px;height:90px;margin:0 auto 22px;
+  border-radius:50%;
+  border:4px solid transparent;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.sp-ring-circle{
+  position:absolute;inset:0;border-radius:50%;
+  border:4px solid transparent;
+  border-top-color:#00D4FF;border-right-color:#00FFD4;
+  animation:ringRotate 0.8s ease forwards;
+}
+@keyframes ringRotate{
+  0%{transform:rotate(0deg);opacity:1}
+  100%{transform:rotate(360deg);opacity:0}
+}
+.sp-check{
+  font-size:44px;
+  transform:scale(0);
+  animation:checkPop 0.4s 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+}
+@keyframes checkPop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+.sp-title{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#00FFD4;margin-bottom:6px;letter-spacing:2px;opacity:0;animation:fadeUp 0.4s 1s ease forwards;}
+.sp-sub{font-size:14px;color:rgba(200,220,240,0.7);margin-bottom:4px;opacity:0;animation:fadeUp 0.4s 1.1s ease forwards;}
+.sp-name{font-size:18px;font-weight:800;color:#00D4FF;margin-bottom:18px;opacity:0;animation:fadeUp 0.4s 1.2s ease forwards;}
+.sp-msg{font-size:13px;color:rgba(180,200,220,0.75);line-height:1.7;margin-bottom:28px;opacity:0;animation:fadeUp 0.4s 1.3s ease forwards;}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+
+.sp-stars{font-size:22px;margin-bottom:16px;opacity:0;animation:fadeUp 0.4s 1.35s ease forwards;letter-spacing:4px;}
+
+.sp-done{
+  background:linear-gradient(135deg,#00D4FF,#00FFD4);
+  color:#0A1628;border:none;border-radius:10px;
+  padding:13px 36px;font-size:15px;font-weight:800;
+  font-family:'Inter',sans-serif;cursor:pointer;
+  opacity:0;animation:fadeUp 0.4s 1.5s ease forwards;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.sp-done:hover{transform:scale(1.04);box-shadow:0 6px 24px rgba(0,212,255,0.4);}
+
+.sp-contact{margin-top:18px;font-size:12px;color:rgba(150,180,200,0.7);opacity:0;animation:fadeUp 0.4s 1.6s ease forwards;}
+.sp-contact strong{color:#FF8C42;}
+
+@media(max-width:480px){
+  .form-row{grid-template-columns:1fr;}
+  .course-grid{grid-template-columns:1fr;}
+  .logo-badge{font-size:18px;}
+  .email-row{flex-direction:column;}
+  .btn-submit{width:100%;justify-content:center;height:46px;}
+  .sp-card{padding:36px 24px 28px;}
+  .sp-title{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- floating background icons -->
+<div class="bg-float" id="bgFloat"></div>
+<div class="bg-overlay"></div>
+
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="logo-badge"><span class="logo-icon">🖥️</span> Ahmed Digital Course</div>
+    <div class="tagline">Professional IT Training Institute</div>
+    <div class="page-title">Enter Detail for Certificate</div>
+    <div class="subtitle">Fill in all fields carefully — details will be sent for verification</div>
+    <div class="cyan-line"></div>
+  </div>
+
+  <!-- Photo -->
+  <div class="card">
+    <div class="card-header">📷 &nbsp;Passport Size Photo</div>
+    <div class="photo-section">
+      <div class="photo-box" id="photoBox" onclick="document.getElementById('photoInput').click()">
+        <div class="upload-hint" id="uploadHint">
+          <span class="cam">📷</span>
+          <strong>Upload Photo</strong>
+          <span>White Background</span>
+        </div>
+      </div>
+      <div class="photo-label">35mm × 45mm · White Background Required</div>
+      <div class="contact-note">
+        <strong>Don't have a photo?</strong>
+        Contact your trainer to get it taken<br>
+        <span class="phone">📞 0317-5056675</span>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+    </div>
+  </div>
+
+  <!-- Personal Info -->
+  <div class="card">
+    <div class="card-header">👤 &nbsp;Personal Information</div>
+    <div class="card-body">
+      <div class="form-group">
+        <label class="flabel">Full Name <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="Enter your full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="flabel">Date of Birth <span class="req">*</span></label>
+          <input type="date" id="dob">
+        </div>
+        <div class="form-group">
+          <label class="flabel">CNIC / B-Form <span class="req">*</span></label>
+          <input type="text" id="cnic" placeholder="XXXXX-XXXXXXX-X">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="flabel">Father / Guardian Name <span class="req">*</span></label>
+        <input type="text" id="fatherName" placeholder="Enter father or guardian name">
+      </div>
+      <div class="form-group">
+        <label class="flabel">Gender <span class="req">*</span></label>
+        <div class="gender-group">
+          <div class="gender-opt">
+            <input type="radio" name="gender" id="gMale" value="Male">
+            <label for="gMale"><span class="gender-dot"></span>♂ Male</label>
+          </div>
+          <div class="gender-opt">
+            <input type="radio" name="gender" id="gFemale" value="Female">
+            <label for="gFemale"><span class="gender-dot"></span>♀ Female</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="flabel">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="03XX-XXXXXXX">
+        </div>
+        <div class="form-group">
+          <label class="flabel">Email Address</label>
+          <input type="email" id="studentEmail" placeholder="your@email.com">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Courses -->
+  <div class="card">
+    <div class="card-header">📚 &nbsp;Course List — Select Your Course</div>
+    <div class="card-body">
+      <div class="course-grid">
+        <div class="course-option">
+          <input type="checkbox" id="c1" value="MS Excel">
+          <label for="c1"><span class="check-box">✓</span><span class="course-icon">📊</span>MS Excel</label>
+        </div>
+        <div class="course-option">
+          <input type="checkbox" id="c2" value="Basic Computer">
+          <label for="c2"><span class="check-box">✓</span><span class="course-icon">💻</span>Basic Computer</label>
+        </div>
+        <div class="course-option">
+          <input type="checkbox" id="c3" value="Designing">
+          <label for="c3"><span class="check-box">✓</span><span class="course-icon">🎨</span>Designing</label>
+        </div>
+        <div class="course-option">
+          <input type="checkbox" id="c4" value="E-Commerce">
+          <label for="c4"><span class="check-box">✓</span><span class="course-icon">🛒</span>E-Commerce</label>
+        </div>
+      </div>
+
+      <div class="duration-section">
+        <div class="dur-title">Duration <span style="color:var(--orange)">*</span></div>
+        <div class="dur-grid">
+          <div class="dur-opt"><input type="radio" name="duration" id="d1" value="2 Months"><label for="d1">2 Months</label></div>
+          <div class="dur-opt"><input type="radio" name="duration" id="d2" value="3 Months"><label for="d2">3 Months</label></div>
+          <div class="dur-opt"><input type="radio" name="duration" id="d3" value="4 Months"><label for="d3">4 Months</label></div>
+          <div class="dur-opt"><input type="radio" name="duration" id="d4" value="5 Months"><label for="d4">5 Months</label></div>
+        </div>
+      </div>
+
+      <!-- Joining Date at bottom -->
+      <div class="joining-note">
+        <strong>📅 Joining Date</strong> — Please enter the date you joined or will be joining the course:
+        <div style="margin-top:10px;">
+          <input type="date" id="joiningDate" style="max-width:240px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <div class="email-lbl">📧 Send To Email</div>
+    <div class="email-row">
+      <div class="email-input-wrap">
+        <input type="email" id="toEmail" value="ahmedkiayani272@gmail.com" placeholder="Recipient email address">
+      </div>
+      <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+        <div class="spinner" id="spinner"></div>
+        <span id="btnText">🚀 Submit</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="footer-contact">
+    For any information contact us: <strong>📞 0317-5056675</strong>
+  </div>
+
+</div>
+
+<!-- ══ SUCCESS PAGE ══ -->
+<div class="success-page" id="successPage">
+  <div class="sp-bg-img"></div>
+  <div class="sp-bg-dark"></div>
+  <div class="sp-grid"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="sp-card">
+    <div class="sp-ring">
+      <div class="sp-ring-circle" id="spRingCircle"></div>
+      <div class="sp-check" id="spCheck">✅</div>
+    </div>
+    <div class="sp-title">CONGRATULATIONS!</div>
+    <div class="sp-sub">Certificate application submitted for</div>
+    <div class="sp-name" id="spName"></div>
+    <div class="sp-stars">🌟 🌟 🌟 🌟 🌟</div>
+    <div class="sp-msg">
+      Your details have been successfully sent to<br>
+      <strong style="color:#00D4FF;">Ahmed Digital Course</strong>.<br><br>
+      We will review your application and contact you shortly. Best of luck with your studies! 🎓
+    </div>
+    <button class="sp-done" onclick="closeSuccess()">✔ Done</button>
+    <div class="sp-contact">
+      For any information contact us: <strong>📞 0317-5056675</strong>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastIcon"></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+emailjs.init("O3U41iRRYnG8iZrNJ");
+
+/* ── Floating background icons ── */
+const bgIcons=['💻','🖥️','📊','📁','📂','📋','📄','📈','📉','🗂️','🖨️','⌨️','🖱️','💾','📡','🔐','💳','🌐','⚡','📝','🗃️','📌','🔧','📦','🖲️'];
+const bgFloat=document.getElementById('bgFloat');
+for(let i=0;i<36;i++){
+  const s=document.createElement('span');
+  s.textContent=bgIcons[Math.floor(Math.random()*bgIcons.length)];
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(14+Math.random()*18)+'s';
+  s.style.animationDelay=(Math.random()*22)+'s';
+  s.style.fontSize=(20+Math.random()*22)+'px';
+  bgFloat.appendChild(s);
+}
+
+let photoBase64='';
+
+function handlePhoto(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=(e)=>{
+    photoBase64=e.target.result;
+    document.getElementById('uploadHint').style.display='none';
+    const img=document.createElement('img');
+    img.src=photoBase64;
+    document.getElementById('photoBox').appendChild(img);
+  };
+  reader.readAsDataURL(file);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.className='toast error show';
+  document.getElementById('toastIcon').textContent='⚠️';
+  document.getElementById('toastMsg').textContent=msg;
+  setTimeout(()=>t.classList.remove('show'),4500);
+}
+
+/* ── Confetti ── */
+function runConfetti(){
+  const canvas=document.getElementById('confettiCanvas');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const ctx=canvas.getContext('2d');
+  const pieces=[];
+  const colors=['#00D4FF','#00FFD4','#FF6B35','#FFD700','#00FF88','#FF4757','#ffffff'];
+  for(let i=0;i<140;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,y:-10-Math.random()*200,
+      w:6+Math.random()*8,h:10+Math.random()*6,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,rotV:(Math.random()-0.5)*6,
+      vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,
+      alpha:1
+    });
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;
+      if(frame>120)p.alpha=Math.max(0,p.alpha-0.012);
+      ctx.save();ctx.globalAlpha=p.alpha;
+      ctx.translate(p.x+p.w/2,p.y+p.h/2);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    frame++;
+    if(frame<220)requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+function showSuccess(name){
+  document.getElementById('spName').textContent=name;
+  const page=document.getElementById('successPage');
+  page.classList.add('show');
+  /* reset animations */
+  const ring=document.getElementById('spRingCircle');
+  const chk=document.getElementById('spCheck');
+  ring.style.animation='none';chk.style.animation='none';
+  void ring.offsetWidth;
+  ring.style.animation='ringRotate 0.8s ease forwards';
+  chk.style.animation='checkPop 0.4s 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards';
+  document.querySelectorAll('.sp-title,.sp-sub,.sp-name,.sp-msg,.sp-stars,.sp-done,.sp-contact').forEach(el=>{
+    el.style.animation='none';void el.offsetWidth;
+  });
+  setTimeout(()=>{
+    document.querySelector('.sp-title').style.animation='fadeUp 0.4s 1s ease forwards';
+    document.querySelector('.sp-sub').style.animation='fadeUp 0.4s 1.1s ease forwards';
+    document.querySelector('.sp-name').style.animation='fadeUp 0.4s 1.2s ease forwards';
+    document.querySelector('.sp-msg').style.animation='fadeUp 0.4s 1.3s ease forwards';
+    document.querySelector('.sp-stars').style.animation='fadeUp 0.4s 1.35s ease forwards';
+    document.querySelector('.sp-done').style.animation='fadeUp 0.4s 1.5s ease forwards';
+    document.querySelector('.sp-contact').style.animation='fadeUp 0.4s 1.6s ease forwards';
+  },50);
+  setTimeout(runConfetti,600);
+}
+
+function closeSuccess(){
+  document.getElementById('successPage').classList.remove('show');
+}
+
+function resetForm(){
+  ['name','dob','cnic','fatherName','phone','studentEmail','joiningDate'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('input[name="gender"],input[name="duration"]').forEach(r=>r.checked=false);
+  ['c1','c2','c3','c4'].forEach(id=>document.getElementById(id).checked=false);
+  photoBase64='';
+  document.getElementById('uploadHint').style.display='flex';
+  const oldImg=document.querySelector('#photoBox img');if(oldImg)oldImg.remove();
+  document.getElementById('btnText').textContent='🚀 Submit';
+}
+
+function submitForm(){
+  const name=document.getElementById('name').value.trim();
+  const dob=document.getElementById('dob').value;
+  const cnic=document.getElementById('cnic').value.trim();
+  const fatherName=document.getElementById('fatherName').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const joiningDate=document.getElementById('joiningDate').value;
+  const studentEmail=document.getElementById('studentEmail').value.trim();
+  const toEmail=document.getElementById('toEmail').value.trim();
+  const genderEl=document.querySelector('input[name="gender"]:checked');
+  const durationEl=document.querySelector('input[name="duration"]:checked');
+  const courses=[];
+  ['c1','c2','c3','c4'].forEach(id=>{const el=document.getElementById(id);if(el.checked)courses.push(el.value);});
+
+  if(!photoBase64){showToast('⚠️ Please upload your passport size photo');return;}
+  if(!name){showToast('⚠️ Please enter your full name');return;}
+  if(!dob){showToast('⚠️ Please enter your date of birth');return;}
+  if(!cnic){showToast('⚠️ Please enter your CNIC or B-Form number');return;}
+  if(!fatherName){showToast('⚠️ Please enter father / guardian name');return;}
+  if(!genderEl){showToast('⚠️ Please select your gender');return;}
+  if(!phone){showToast('⚠️ Please enter your phone number');return;}
+  if(!courses.length){showToast('⚠️ Please select at least one course');return;}
+  if(!durationEl){showToast('⚠️ Please select course duration');return;}
+  if(!joiningDate){showToast('⚠️ Please enter your joining date');return;}
+  if(!toEmail){showToast('⚠️ Please enter recipient email address');return;}
+
+  const btn=document.getElementById('submitBtn');
+  const spinner=document.getElementById('spinner');
+  const btnText=document.getElementById('btnText');
+  btn.disabled=true;spinner.style.display='block';btnText.textContent='Sending...';
+
+  const dobF=new Date(dob).toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
+  const joinF=new Date(joiningDate).toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
+  const courseList=courses.join(', ');
+  const duration=durationEl.value;
+
+  const templateParams={
+    to_email:toEmail,from_name:name,reply_to:studentEmail||phone,
+    subject:'Certificate Application — '+name,
+    student_name:name,dob:dobF,cnic:cnic,father_name:fatherName,
+    gender:genderEl.value,phone:phone,joining_date:joinF,
+    student_email:studentEmail||'Not provided',
+    courses:courseList,duration:duration,photo_status:'Uploaded',
+    message:'Full Name: '+name+'\nDOB: '+dobF+'\nCNIC: '+cnic+'\nFather: '+fatherName+'\nGender: '+genderEl.value+'\nPhone: '+phone+'\nJoining Date: '+joinF+'\nEmail: '+(studentEmail||'N/A')+'\nCourses: '+courseList+'\nDuration: '+duration
+  };
+
+  fetch('https://api.emailjs.com/api/v1.0/email/send',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({service_id:'service_l812uti',template_id:'template_trgrweh',user_id:'O3U41iRRYnG8iZrNJ',template_params:templateParams})
+  })
+  .then(res=>{
+    btn.disabled=false;spinner.style.display='none';
+    if(res.ok){
+      btnText.textContent='✅ Submitted!';
+      showSuccess(name);
+      setTimeout(resetForm,3500);
+    } else {
+      btnText.textContent='🚀 Submit';
+      fallback(name,dobF,cnic,fatherName,genderEl.value,phone,joinF,studentEmail,courseList,duration,toEmail);
+    }
+  })
+  .catch(()=>{
+    btn.disabled=false;spinner.style.display='none';btnText.textContent='🚀 Submit';
+    fallback(name,dobF,cnic,fatherName,genderEl.value,phone,joinF,studentEmail,courseList,duration,toEmail);
+  });
+}
+
+function fallback(name,dob,cnic,father,gender,phone,joining,email,courses,duration,toEmail){
+  const s=encodeURIComponent('Certificate Application — '+name);
+  const b=encodeURIComponent('Full Name: '+name+'\nDOB: '+dob+'\nCNIC: '+cnic+'\nFather: '+father+'\nGender: '+gender+'\nPhone: '+phone+'\nJoining Date: '+joining+'\nEmail: '+(email||'N/A')+'\nCourses: '+courses+'\nDuration: '+duration);
+  window.location.href='mailto:'+toEmail+'?subject='+s+'&body='+b;
+  showSuccess(name);
+}
+</script>
+</body>
+</html>
