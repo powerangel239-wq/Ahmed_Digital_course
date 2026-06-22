@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Digital Course — Certificate Form</title>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -19,45 +18,29 @@ body{
   color:#1a2a3a;
   position:relative;
   overflow-x:hidden;
-  background:#f0ede8;
+  background:#0a1628;
 }
-
-/* ── Floating background icons ── */
-.bg-float{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-.bg-float span{
-  position:absolute;font-size:32px;opacity:0;
-  animation:floatIcon linear infinite;user-select:none;
-}
+/* ── Form page background image (same as success page) ── */
+.bg-main-img{position:fixed;inset:0;z-index:-2;background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&q=80');background-size:cover;background-position:center;}
+.bg-float{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+.bg-float span{position:absolute;font-size:32px;opacity:0;animation:floatIcon linear infinite;user-select:none;}
 @keyframes floatIcon{
   0%{transform:translateY(100vh) rotate(0deg) scale(0.8);opacity:0}
-  8%{opacity:0.09}
-  92%{opacity:0.09}
+  8%{opacity:0.15}92%{opacity:0.15}
   100%{transform:translateY(-10vh) rotate(360deg) scale(1.1);opacity:0}
 }
-.bg-overlay{position:fixed;inset:0;z-index:1;background:rgba(240,237,232,0.88);}
+.bg-overlay{position:fixed;inset:0;z-index:0;background:rgba(10,22,40,0.80);}
 .page-wrapper{max-width:640px;margin:0 auto;position:relative;z-index:3;}
-
-/* Header */
 .page-header{text-align:center;margin-bottom:32px;padding-top:8px;}
-.logo-badge{
-  display:inline-flex;align-items:center;gap:10px;
-  background:linear-gradient(135deg,#0077aa,#00b4d8);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;
-  letter-spacing:1px;margin-bottom:6px;
-}
+.logo-badge{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0077aa,#00b4d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;letter-spacing:1px;margin-bottom:6px;}
 .logo-icon{font-size:28px;-webkit-text-fill-color:initial;}
 .tagline{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px;}
 .page-title{font-size:19px;font-weight:700;color:#1a2a3a;margin-bottom:4px;}
 .subtitle{font-size:13px;color:#6a7a8a;}
 .cyan-line{height:2px;background:linear-gradient(90deg,transparent,#0077aa,var(--orange),transparent);border-radius:2px;margin:12px auto 0;width:200px;}
-
-/* Card */
 .card{background:#fff;border:1px solid #d8d0c8;border-radius:var(--radius);margin-bottom:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.07);}
 .card-header{background:linear-gradient(135deg,#0d1f38,#163050);padding:12px 20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#00D4FF;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1a3050;}
 .card-body{padding:20px 20px;background:#fff;}
-
-/* Photo */
 .photo-section{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 20px;background:#fff;}
 .photo-box{width:110px;height:138px;border:2px dashed #0099bb;border-radius:10px;background:#f5fbff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
 .photo-box:hover{border-color:var(--orange);background:#fff5f0;transform:scale(1.02);}
@@ -69,22 +52,14 @@ body{
 .contact-note{background:#fff5f0;border:1px solid #f0c0a0;border-radius:10px;padding:10px 16px;font-size:12px;color:#8a4020;text-align:center;line-height:1.6;max-width:340px;width:100%;}
 .contact-note strong{display:block;color:var(--orange);margin-bottom:2px;font-size:11px;}
 .contact-note .phone{font-size:14px;font-weight:800;color:#1a2a3a;letter-spacing:1px;}
-
-/* Form */
 .form-group{margin-bottom:14px;}
 .flabel{display:block;font-size:11px;font-weight:700;color:#185FA5;margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase;}
 .flabel .req{color:var(--orange);margin-left:2px;}
-input[type="text"],input[type="email"],input[type="tel"],input[type="date"]{
-  width:100%;padding:10px 13px;border:1.5px solid #c8d5e0;border-radius:8px;
-  font-family:'Inter',sans-serif;font-size:14px;color:#1a2a3a;
-  background:#f8fafc;transition:all 0.2s;outline:none;
-}
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"]{width:100%;padding:10px 13px;border:1.5px solid #c8d5e0;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;color:#1a2a3a;background:#f8fafc;transition:all 0.2s;outline:none;}
 input:focus{border-color:#0099bb;box-shadow:0 0 0 3px rgba(0,153,187,0.1);background:#fff;}
 input::placeholder{color:#a0aab4;}
 input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-
-/* Gender */
 .gender-group{display:flex;gap:10px;flex-wrap:wrap;}
 .gender-opt{position:relative;}
 .gender-opt input[type="radio"]{position:absolute;opacity:0;width:0;height:0;}
@@ -93,8 +68,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 .gender-opt input[type="radio"]:checked + label{border-color:#0099bb;background:#e8f7ff;color:#185FA5;}
 .gender-dot{width:13px;height:13px;border:2px solid #c8d5e0;border-radius:50%;flex-shrink:0;transition:all 0.2s;}
 .gender-opt input[type="radio"]:checked + label .gender-dot{background:#0099bb;border-color:#0099bb;}
-
-/* Courses */
 .course-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .course-option{position:relative;}
 .course-option input[type="checkbox"]{position:absolute;opacity:0;width:0;height:0;}
@@ -104,8 +77,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 .check-box{width:17px;height:17px;border:2px solid #c8d5e0;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;font-size:10px;color:transparent;}
 .course-option input[type="checkbox"]:checked + label .check-box{background:#0099bb;border-color:#0099bb;color:#fff;}
 .course-icon{font-size:19px;}
-
-/* Duration */
 .duration-section{margin-top:18px;}
 .dur-title{font-size:11px;font-weight:700;color:#185FA5;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px;}
 .dur-grid{display:flex;gap:8px;flex-wrap:wrap;}
@@ -114,16 +85,8 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 .dur-opt label{display:flex;align-items:center;justify-content:center;padding:9px 20px;border:1.5px solid #c8d5e0;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:#3a4a5c;background:#f8fafc;transition:all 0.2s;text-transform:none;letter-spacing:0;margin-bottom:0;white-space:nowrap;}
 .dur-opt label:hover{border-color:#0099bb;background:#f0faff;}
 .dur-opt input[type="radio"]:checked + label{border-color:#0099bb;background:#e8f7ff;color:#185FA5;font-weight:700;}
-
-/* Joining date note */
-.joining-note{
-  margin-top:18px;padding:13px 16px;
-  background:#f0faff;border:1px solid #b8dff0;border-radius:10px;
-  font-size:13px;color:#1a4060;line-height:1.6;
-}
+.joining-note{margin-top:18px;padding:13px 16px;background:#f0faff;border:1px solid #b8dff0;border-radius:10px;font-size:13px;color:#1a4060;line-height:1.6;}
 .joining-note strong{color:#0077aa;font-weight:700;}
-
-/* Submit */
 .submit-area{background:#fff;border:1px solid #d8d0c8;border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(0,0,0,0.07);}
 .email-row{display:flex;gap:10px;align-items:flex-end;}
 .email-input-wrap{flex:1;}
@@ -137,93 +100,35 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 .btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
 .spinner{width:15px;height:15px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* Footer contact */
 .footer-contact{text-align:center;margin-top:20px;padding:14px;font-size:13px;color:#6a7a8a;position:relative;z-index:3;}
 .footer-contact strong{color:#0077aa;}
-
-/* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;border:1px solid #d8d0c8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);padding:13px 20px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#1a2a3a;transition:transform 0.3s ease;z-index:200;max-width:360px;width:90%;}
 .toast.show{transform:translateX(-50%) translateY(0);}
 .toast.error{border-left:4px solid #e05050;}
-
-/* ══════════════════════════════════
-   SUCCESS PAGE  (full screen)
-══════════════════════════════════ */
-.success-page{
-  position:fixed;inset:0;z-index:500;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity 0.5s;
-  overflow:hidden;
-}
+.success-page{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.5s;overflow:hidden;}
 .success-page.show{opacity:1;pointer-events:all;}
-
-/* background layers */
 .sp-bg-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&q=80');background-size:cover;background-position:center;}
 .sp-bg-dark{position:absolute;inset:0;background:rgba(5,12,28,0.82);}
 .sp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.05) 1px,transparent 1px);background-size:48px 48px;}
-
-/* confetti canvas */
 #confettiCanvas{position:absolute;inset:0;pointer-events:none;z-index:1;}
-
-/* card */
-.sp-card{
-  position:relative;z-index:2;
-  background:rgba(10,22,40,0.92);
-  border:1px solid rgba(0,212,255,0.3);
-  border-radius:24px;
-  padding:44px 36px 36px;
-  max-width:400px;width:90%;
-  text-align:center;
-  box-shadow:0 0 60px rgba(0,212,255,0.15);
-}
+.sp-card{position:relative;z-index:2;background:rgba(10,22,40,0.92);border:1px solid rgba(0,212,255,0.3);border-radius:24px;padding:44px 36px 36px;max-width:400px;width:90%;text-align:center;box-shadow:0 0 60px rgba(0,212,255,0.15);}
 .sp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00D4FF,#00FFD4,#FF6B35,#00D4FF);border-radius:24px 24px 0 0;}
-
-/* checkmark ring animation */
-.sp-ring{
-  width:90px;height:90px;margin:0 auto 22px;
-  border-radius:50%;
-  border:4px solid transparent;
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-}
-.sp-ring-circle{
-  position:absolute;inset:0;border-radius:50%;
-  border:4px solid transparent;
-  border-top-color:#00D4FF;border-right-color:#00FFD4;
-  animation:ringRotate 0.8s ease forwards;
-}
-@keyframes ringRotate{
-  0%{transform:rotate(0deg);opacity:1}
-  100%{transform:rotate(360deg);opacity:0}
-}
-.sp-check{
-  font-size:44px;
-  transform:scale(0);
-  animation:checkPop 0.4s 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
-}
+.sp-ring{width:90px;height:90px;margin:0 auto 22px;border-radius:50%;border:4px solid transparent;position:relative;display:flex;align-items:center;justify-content:center;}
+.sp-ring-circle{position:absolute;inset:0;border-radius:50%;border:4px solid transparent;border-top-color:#00D4FF;border-right-color:#00FFD4;animation:ringRotate 0.8s ease forwards;}
+@keyframes ringRotate{0%{transform:rotate(0deg);opacity:1}100%{transform:rotate(360deg);opacity:0}}
+.sp-check{font-size:44px;transform:scale(0);animation:checkPop 0.4s 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards;}
 @keyframes checkPop{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
-
 .sp-title{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#00FFD4;margin-bottom:6px;letter-spacing:2px;opacity:0;animation:fadeUp 0.4s 1s ease forwards;}
 .sp-sub{font-size:14px;color:rgba(200,220,240,0.7);margin-bottom:4px;opacity:0;animation:fadeUp 0.4s 1.1s ease forwards;}
 .sp-name{font-size:18px;font-weight:800;color:#00D4FF;margin-bottom:18px;opacity:0;animation:fadeUp 0.4s 1.2s ease forwards;}
 .sp-msg{font-size:13px;color:rgba(180,200,220,0.75);line-height:1.7;margin-bottom:28px;opacity:0;animation:fadeUp 0.4s 1.3s ease forwards;}
 @keyframes fadeUp{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-
 .sp-stars{font-size:22px;margin-bottom:16px;opacity:0;animation:fadeUp 0.4s 1.35s ease forwards;letter-spacing:4px;}
-
-.sp-done{
-  background:linear-gradient(135deg,#00D4FF,#00FFD4);
-  color:#0A1628;border:none;border-radius:10px;
-  padding:13px 36px;font-size:15px;font-weight:800;
-  font-family:'Inter',sans-serif;cursor:pointer;
-  opacity:0;animation:fadeUp 0.4s 1.5s ease forwards;
-  transition:transform 0.2s,box-shadow 0.2s;
-}
+.sp-done{background:linear-gradient(135deg,#00D4FF,#00FFD4);color:#0A1628;border:none;border-radius:10px;padding:13px 36px;font-size:15px;font-weight:800;font-family:'Inter',sans-serif;cursor:pointer;opacity:0;animation:fadeUp 0.4s 1.5s ease forwards;transition:transform 0.2s,box-shadow 0.2s;}
 .sp-done:hover{transform:scale(1.04);box-shadow:0 6px 24px rgba(0,212,255,0.4);}
-
 .sp-contact{margin-top:18px;font-size:12px;color:rgba(150,180,200,0.7);opacity:0;animation:fadeUp 0.4s 1.6s ease forwards;}
 .sp-contact strong{color:#FF8C42;}
+
 
 @media(max-width:480px){
   .form-row{grid-template-columns:1fr;}
@@ -238,7 +143,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 </head>
 <body>
 
-<!-- floating background icons -->
+<div class="bg-main-img"></div>
 <div class="bg-float" id="bgFloat"></div>
 <div class="bg-overlay"></div>
 
@@ -354,7 +259,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
         </div>
       </div>
 
-      <!-- Joining Date at bottom -->
       <div class="joining-note">
         <strong>📅 Joining Date</strong> — Please enter the date you joined or will be joining the course:
         <div style="margin-top:10px;">
@@ -384,13 +288,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
 
 </div>
 
-<!-- ══ SUCCESS PAGE ══ -->
+<!-- SUCCESS PAGE -->
 <div class="success-page" id="successPage">
   <div class="sp-bg-img"></div>
   <div class="sp-bg-dark"></div>
   <div class="sp-grid"></div>
   <canvas id="confettiCanvas"></canvas>
-
   <div class="sp-card">
     <div class="sp-ring">
       <div class="sp-ring-circle" id="spRingCircle"></div>
@@ -417,10 +320,18 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;}
   <span id="toastMsg"></span>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 emailjs.init("O3U41iRRYnG8iZrNJ");
 
-/* ── Floating background icons ── */
+/* ════════════════════════════════════════
+   👇 YAHAN APNA APPS SCRIPT URL PASTE KARO
+   (Deploy karne ke baad milta hai)
+════════════════════════════════════════ */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6qSVOAHA-MXEiOdgv-mZ8CPv5JtY3SYaIILn_-fzUnjFUtVl1I5LSOoRIzZHWAS0Q/exec';
+/* ════════════════════════════════════════ */
+
+/* Floating icons */
 const bgIcons=['💻','🖥️','📊','📁','📂','📋','📄','📈','📉','🗂️','🖨️','⌨️','🖱️','💾','📡','🔐','💳','🌐','⚡','📝','🗃️','📌','🔧','📦','🖲️'];
 const bgFloat=document.getElementById('bgFloat');
 for(let i=0;i<36;i++){
@@ -434,16 +345,35 @@ for(let i=0;i<36;i++){
 }
 
 let photoBase64='';
+let photoMimeType='image/jpeg';
 
 function handlePhoto(input){
-  const file=input.files[0];if(!file)return;
+  const file=input.files[0];
+  if(!file)return;
+
+  /* ── Resize image to max 600px wide to keep email size small ── */
   const reader=new FileReader();
   reader.onload=(e)=>{
-    photoBase64=e.target.result;
-    document.getElementById('uploadHint').style.display='none';
-    const img=document.createElement('img');
-    img.src=photoBase64;
-    document.getElementById('photoBox').appendChild(img);
+    const img=new Image();
+    img.onload=()=>{
+      const MAX=600;
+      let w=img.width, h=img.height;
+      if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
+      const canvas=document.createElement('canvas');
+      canvas.width=w; canvas.height=h;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0,w,h);
+      photoBase64=canvas.toDataURL('image/jpeg',0.82); // compressed JPEG
+      photoMimeType='image/jpeg';
+
+      /* show preview */
+      document.getElementById('uploadHint').style.display='none';
+      const old=document.querySelector('#photoBox img');if(old)old.remove();
+      const previewImg=document.createElement('img');
+      previewImg.src=photoBase64;
+      document.getElementById('photoBox').appendChild(previewImg);
+    };
+    img.src=e.target.result;
   };
   reader.readAsDataURL(file);
 }
@@ -456,7 +386,7 @@ function showToast(msg){
   setTimeout(()=>t.classList.remove('show'),4500);
 }
 
-/* ── Confetti ── */
+/* Confetti */
 function runConfetti(){
   const canvas=document.getElementById('confettiCanvas');
   canvas.width=window.innerWidth;canvas.height=window.innerHeight;
@@ -464,28 +394,12 @@ function runConfetti(){
   const pieces=[];
   const colors=['#00D4FF','#00FFD4','#FF6B35','#FFD700','#00FF88','#FF4757','#ffffff'];
   for(let i=0;i<140;i++){
-    pieces.push({
-      x:Math.random()*canvas.width,y:-10-Math.random()*200,
-      w:6+Math.random()*8,h:10+Math.random()*6,
-      color:colors[Math.floor(Math.random()*colors.length)],
-      rot:Math.random()*360,rotV:(Math.random()-0.5)*6,
-      vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,
-      alpha:1
-    });
+    pieces.push({x:Math.random()*canvas.width,y:-10-Math.random()*200,w:6+Math.random()*8,h:10+Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,rotV:(Math.random()-0.5)*6,vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,alpha:1});
   }
   let frame=0;
   function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    pieces.forEach(p=>{
-      p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;
-      if(frame>120)p.alpha=Math.max(0,p.alpha-0.012);
-      ctx.save();ctx.globalAlpha=p.alpha;
-      ctx.translate(p.x+p.w/2,p.y+p.h/2);
-      ctx.rotate(p.rot*Math.PI/180);
-      ctx.fillStyle=p.color;
-      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-      ctx.restore();
-    });
+    pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;if(frame>120)p.alpha=Math.max(0,p.alpha-0.012);ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
     frame++;
     if(frame<220)requestAnimationFrame(draw);
     else ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -497,16 +411,13 @@ function showSuccess(name){
   document.getElementById('spName').textContent=name;
   const page=document.getElementById('successPage');
   page.classList.add('show');
-  /* reset animations */
   const ring=document.getElementById('spRingCircle');
   const chk=document.getElementById('spCheck');
   ring.style.animation='none';chk.style.animation='none';
   void ring.offsetWidth;
   ring.style.animation='ringRotate 0.8s ease forwards';
   chk.style.animation='checkPop 0.4s 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards';
-  document.querySelectorAll('.sp-title,.sp-sub,.sp-name,.sp-msg,.sp-stars,.sp-done,.sp-contact').forEach(el=>{
-    el.style.animation='none';void el.offsetWidth;
-  });
+  document.querySelectorAll('.sp-title,.sp-sub,.sp-name,.sp-msg,.sp-stars,.sp-done,.sp-contact').forEach(el=>{el.style.animation='none';void el.offsetWidth;});
   setTimeout(()=>{
     document.querySelector('.sp-title').style.animation='fadeUp 0.4s 1s ease forwards';
     document.querySelector('.sp-sub').style.animation='fadeUp 0.4s 1.1s ease forwards';
@@ -527,10 +438,19 @@ function resetForm(){
   ['name','dob','cnic','fatherName','phone','studentEmail','joiningDate'].forEach(id=>document.getElementById(id).value='');
   document.querySelectorAll('input[name="gender"],input[name="duration"]').forEach(r=>r.checked=false);
   ['c1','c2','c3','c4'].forEach(id=>document.getElementById(id).checked=false);
-  photoBase64='';
+  photoBase64='';photoMimeType='image/jpeg';
   document.getElementById('uploadHint').style.display='flex';
   const oldImg=document.querySelector('#photoBox img');if(oldImg)oldImg.remove();
   document.getElementById('btnText').textContent='🚀 Submit';
+}
+
+function setLoading(on){
+  const btn=document.getElementById('submitBtn');
+  const spinner=document.getElementById('spinner');
+  const btnText=document.getElementById('btnText');
+  btn.disabled=on;
+  spinner.style.display=on?'block':'none';
+  btnText.textContent=on?'Sending...':'🚀 Submit';
 }
 
 function submitForm(){
@@ -559,24 +479,63 @@ function submitForm(){
   if(!joiningDate){showToast('⚠️ Please enter your joining date');return;}
   if(!toEmail){showToast('⚠️ Please enter recipient email address');return;}
 
-  const btn=document.getElementById('submitBtn');
-  const spinner=document.getElementById('spinner');
-  const btnText=document.getElementById('btnText');
-  btn.disabled=true;spinner.style.display='block';btnText.textContent='Sending...';
-
   const dobF=new Date(dob).toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
   const joinF=new Date(joiningDate).toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
   const courseList=courses.join(', ');
   const duration=durationEl.value;
+  const gender=genderEl.value;
 
+  setLoading(true);
+
+  /* ── Try Google Apps Script first (sends image) ── */
+  const useAppsScript = APPS_SCRIPT_URL && APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_URL_HERE';
+
+  if(useAppsScript){
+    const payload={
+      toEmail, name, dob:dobF, cnic, fatherName, gender,
+      phone, joiningDate:joinF,
+      studentEmail:studentEmail||'Not provided',
+      courses:courseList, duration,
+      photoBase64, photoMimeType
+    };
+
+    fetch(APPS_SCRIPT_URL,{
+      method:'POST',
+      body:JSON.stringify(payload)
+    })
+    .then(r=>r.json())
+    .then(data=>{
+      setLoading(false);
+      if(data.result==='success'){
+        document.getElementById('btnText').textContent='✅ Submitted!';
+        showSuccess(name);
+        setTimeout(resetForm,3500);
+      } else {
+        // fallback to EmailJS
+        sendViaEmailJS(name,dobF,cnic,fatherName,gender,phone,joinF,studentEmail,courseList,duration,toEmail);
+      }
+    })
+    .catch(()=>{
+      setLoading(false);
+      sendViaEmailJS(name,dobF,cnic,fatherName,gender,phone,joinF,studentEmail,courseList,duration,toEmail);
+    });
+  } else {
+    /* No Apps Script URL yet — use EmailJS directly */
+    sendViaEmailJS(name,dobF,cnic,fatherName,gender,phone,joinF,studentEmail,courseList,duration,toEmail);
+  }
+}
+
+function sendViaEmailJS(name,dob,cnic,father,gender,phone,joining,email,courses,duration,toEmail){
+  setLoading(true);
   const templateParams={
-    to_email:toEmail,from_name:name,reply_to:studentEmail||phone,
+    to_email:toEmail,from_name:name,reply_to:email||phone,
     subject:'Certificate Application — '+name,
-    student_name:name,dob:dobF,cnic:cnic,father_name:fatherName,
-    gender:genderEl.value,phone:phone,joining_date:joinF,
-    student_email:studentEmail||'Not provided',
-    courses:courseList,duration:duration,photo_status:'Uploaded',
-    message:'Full Name: '+name+'\nDOB: '+dobF+'\nCNIC: '+cnic+'\nFather: '+fatherName+'\nGender: '+genderEl.value+'\nPhone: '+phone+'\nJoining Date: '+joinF+'\nEmail: '+(studentEmail||'N/A')+'\nCourses: '+courseList+'\nDuration: '+duration
+    student_name:name,dob,cnic,father_name:father,
+    gender,phone,joining_date:joining,
+    student_email:email||'Not provided',
+    courses,duration,
+    photo_status:photoBase64?'✅ Photo uploaded (see Apps Script email)':'❌ No photo',
+    message:'Full Name: '+name+'\nDOB: '+dob+'\nCNIC: '+cnic+'\nFather: '+father+'\nGender: '+gender+'\nPhone: '+phone+'\nJoining Date: '+joining+'\nEmail: '+(email||'N/A')+'\nCourses: '+courses+'\nDuration: '+duration
   };
 
   fetch('https://api.emailjs.com/api/v1.0/email/send',{
@@ -584,28 +543,132 @@ function submitForm(){
     body:JSON.stringify({service_id:'service_l812uti',template_id:'template_trgrweh',user_id:'O3U41iRRYnG8iZrNJ',template_params:templateParams})
   })
   .then(res=>{
-    btn.disabled=false;spinner.style.display='none';
+    setLoading(false);
     if(res.ok){
-      btnText.textContent='✅ Submitted!';
+      document.getElementById('btnText').textContent='✅ Submitted!';
       showSuccess(name);
       setTimeout(resetForm,3500);
     } else {
-      btnText.textContent='🚀 Submit';
-      fallback(name,dobF,cnic,fatherName,genderEl.value,phone,joinF,studentEmail,courseList,duration,toEmail);
+      emailFallback(name,dob,cnic,father,gender,phone,joining,email,courses,duration,toEmail);
     }
   })
   .catch(()=>{
-    btn.disabled=false;spinner.style.display='none';btnText.textContent='🚀 Submit';
-    fallback(name,dobF,cnic,fatherName,genderEl.value,phone,joinF,studentEmail,courseList,duration,toEmail);
+    setLoading(false);
+    emailFallback(name,dob,cnic,father,gender,phone,joining,email,courses,duration,toEmail);
   });
 }
 
-function fallback(name,dob,cnic,father,gender,phone,joining,email,courses,duration,toEmail){
+function emailFallback(name,dob,cnic,father,gender,phone,joining,email,courses,duration,toEmail){
   const s=encodeURIComponent('Certificate Application — '+name);
   const b=encodeURIComponent('Full Name: '+name+'\nDOB: '+dob+'\nCNIC: '+cnic+'\nFather: '+father+'\nGender: '+gender+'\nPhone: '+phone+'\nJoining Date: '+joining+'\nEmail: '+(email||'N/A')+'\nCourses: '+courses+'\nDuration: '+duration);
   window.location.href='mailto:'+toEmail+'?subject='+s+'&body='+b;
   showSuccess(name);
 }
 </script>
+
+<!--
+════════════════════════════════════════════════════════
+  GOOGLE APPS SCRIPT CODE — script.google.com mein paste karo
+  New Project → sab delete karo → yeh paste karo → Deploy
+════════════════════════════════════════════════════════
+
+function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+
+    var toEmail     = data.toEmail;
+    var name        = data.name;
+    var dob         = data.dob;
+    var cnic        = data.cnic;
+    var fatherName  = data.fatherName;
+    var gender      = data.gender;
+    var phone       = data.phone;
+    var joiningDate = data.joiningDate;
+    var studentEmail= data.studentEmail;
+    var courses     = data.courses;
+    var duration    = data.duration;
+    var photoBase64 = data.photoBase64;   // "data:image/jpeg;base64,....."
+    var mimeType    = data.photoMimeType || 'image/jpeg';
+
+    // Build HTML email body
+    var html = '<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #ddd;border-radius:12px;overflow:hidden;">'
+      + '<div style="background:linear-gradient(135deg,#0d1f38,#163050);padding:20px;text-align:center;">'
+      + '<h2 style="color:#00D4FF;margin:0;font-size:20px;">Ahmed Digital Course</h2>'
+      + '<p style="color:#a0c8e0;margin:4px 0 0;font-size:13px;">Certificate Application Received</p>'
+      + '</div>'
+      + '<div style="padding:24px;">';
+
+    // Photo section
+    if (photoBase64) {
+      var base64Data = photoBase64.replace(/^data:image\/\w+;base64,/, '');
+      var imgBytes   = Utilities.base64Decode(base64Data);
+      var blob       = Utilities.newBlob(imgBytes, mimeType, 'passport_photo.jpg');
+
+      html += '<div style="text-align:center;margin-bottom:20px;">'
+           +  '<p style="font-size:12px;color:#666;margin-bottom:8px;">PASSPORT SIZE PHOTO</p>'
+           +  '<img src="cid:passportPhoto" style="width:110px;height:138px;object-fit:cover;border:3px solid #00D4FF;border-radius:8px;" />'
+           +  '</div>';
+    }
+
+    // Details table
+    var rows = [
+      ['Full Name',     name],
+      ['Date of Birth', dob],
+      ['CNIC / B-Form', cnic],
+      ['Father Name',   fatherName],
+      ['Gender',        gender],
+      ['Phone',         phone],
+      ['Student Email', studentEmail],
+      ['Joining Date',  joiningDate],
+      ['Course(s)',     courses],
+      ['Duration',      duration],
+    ];
+
+    html += '<table style="width:100%;border-collapse:collapse;">';
+    rows.forEach(function(r, i) {
+      var bg = i % 2 === 0 ? '#f8fafc' : '#ffffff';
+      html += '<tr style="background:' + bg + ';">'
+           +  '<td style="padding:10px 14px;font-size:13px;font-weight:700;color:#185FA5;width:40%;border-bottom:1px solid #eee;">' + r[0] + '</td>'
+           +  '<td style="padding:10px 14px;font-size:13px;color:#1a2a3a;border-bottom:1px solid #eee;">' + r[1] + '</td>'
+           +  '</tr>';
+    });
+    html += '</table>';
+
+    html += '</div>'
+          + '<div style="background:#f0faff;padding:14px;text-align:center;font-size:12px;color:#666;">'
+          + 'Ahmed Digital Course &mdash; 📞 0317-5056675'
+          + '</div></div>';
+
+    // Send email
+    var mailOptions = {
+      to:       toEmail,
+      subject:  'Certificate Application — ' + name,
+      htmlBody: html,
+      name:     'Ahmed Digital Course Form'
+    };
+
+    if (photoBase64) {
+      var base64Data2 = photoBase64.replace(/^data:image\/\w+;base64,/, '');
+      var imgBytes2   = Utilities.base64Decode(base64Data2);
+      var blob2       = Utilities.newBlob(imgBytes2, mimeType, 'passport_photo.jpg');
+      blob2.setContentTypeHeader(mimeType);  // set inline CID
+      mailOptions.inlineImages = { passportPhoto: blob2 };
+    }
+
+    MailApp.sendEmail(mailOptions);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({result:'success'}))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch(err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({result:'error', error: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+════════════════════════════════════════════════════════
+-->
 </body>
 </html>
